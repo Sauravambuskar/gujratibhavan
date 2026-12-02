@@ -4,7 +4,13 @@
   ],
   "headers": [
     {
-      "source": "/(sitemap.xml|robots.txt|llms.txt)",
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet, noimageindex" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {
